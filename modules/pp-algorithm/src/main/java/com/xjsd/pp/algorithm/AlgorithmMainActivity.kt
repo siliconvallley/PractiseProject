@@ -29,9 +29,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 import com.xjsd.lib.algorithm.ThreeSums
+import dagger.hilt.android.AndroidEntryPoint
 
 private const val TAG = "AlgorithmMainActivity"
 
+@AndroidEntryPoint
 class AlgorithmMainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -1,11 +1,9 @@
 plugins {
-    // id("com.android.application")
-    // id("org.jetbrains.kotlin.android")
-    // id("com.google.devtools.ksp")
     alias(libs.plugins.application)
     alias(libs.plugins.kotlin)
     alias(libs.plugins.ksp)
     alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.hilt)
 }
 
 android {
@@ -72,9 +70,15 @@ dependencies {
     implementation(libs.material)
     implementation(libs.constraintlayout)
     implementation(libs.activity)
+    implementation(libs.activity.ktx)
     testImplementation(libs.junit)
     androidTestImplementation(libs.android.junit)
     androidTestImplementation(libs.espresso.core)
+    implementation(libs.lifecycle.runtime.ktx)
+    implementation(libs.lifecycle.viewmodel.ktx)
+    implementation(libs.lifecycle.livedata.ktx)
+    implementation(libs.fragment)
+    implementation(libs.fragment.ktx)
 
     // Room
     implementation(libs.room.runtime)
@@ -91,6 +95,9 @@ dependencies {
     implementation(libs.bundles.coroutines)
     // 引入kotlinx-serialization-json
     implementation(libs.kotlinx.serialization.json)
+    // 引入hilt
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.android.compiler)
 
     // 引入定义的模块
     implementation(project(":modules:pp-algorithm"))
