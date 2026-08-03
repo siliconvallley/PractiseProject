@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import androidx.activity.viewModels
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.xjsd.pp.algorithm.AlgorithmMainActivity
@@ -11,13 +12,17 @@ import com.xjsd.practiseproject.R
 import com.xjsd.practiseproject.adapter.FuncAdapter
 import com.xjsd.practiseproject.databinding.ActivityMainBinding
 import com.xjsd.practiseproject.ext.logI
+import com.xjsd.practiseproject.vm.MainViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : BaseActivity() {
     companion object {
         private const val TAG = "MainActivity"
     }
 
     private lateinit var mMainBinding: ActivityMainBinding
+    private val mMainVm: MainViewModel by viewModels()
 
     override fun getRootView(): View {
         return ActivityMainBinding.inflate(layoutInflater).also {
